@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cursos | Senses Terapia Holística</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    :root {
+      --purple:#6B3C6E; --purple-dark:#4A2950; --purple-light:#8E5A91; --purple-pale:#f5eef6;
+      --teal:#3A9E98; --teal-dark:#2A7570; --teal-light:#5BBDB7;
+      --cream:#F0EDE6; --cream-dark:#E3DDD3; --white:#FDFAF8;
+      --text:#2A1A2E; --text-muted:#7A6A7D;
+      --serif:'Cormorant Garamond',Georgia,serif; --sans:'Jost',sans-serif;
+    }
+    html { scroll-behavior:smooth; }
+    body { font-family:var(--sans); background:var(--white); color:var(--text); font-weight:300; line-height:1.7; }
+
+    /* NAV */
+    nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:16px 56px; background:rgba(253,250,248,0.96); backdrop-filter:blur(10px); border-bottom:1px solid rgba(107,60,110,0.1); }
+    .nav-brand { display:flex; align-items:center; gap:11px; text-decoration:none; }
+    .nav-logo-circle { width:40px; height:40px; border-radius:50%; background:var(--purple); display:flex; align-items:center; justify-content:center; font-size:17px; }
+    .nav-brand-text { display:flex; flex-direction:column; line-height:1.1; }
+    .nav-brand-name { font-family:var(--serif); font-size:19px; font-weight:500; letter-spacing:.12em; color:var(--purple); }
+    .nav-brand-sub { font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:var(--teal); }
+    .nav-links { display:flex; gap:30px; list-style:none; }
+    .nav-links a { font-size:12px; letter-spacing:.13em; text-transform:uppercase; font-weight:400; color:var(--text-muted); text-decoration:none; transition:color .2s; }
+    .nav-links a:hover, .nav-links a.active { color:var(--purple); }
+    .nav-cta { font-size:12px; letter-spacing:.1em; text-transform:uppercase; font-weight:400; color:var(--white); background:var(--teal); padding:10px 22px; border-radius:2px; text-decoration:none; transition:background .2s; }
+    .nav-cta:hover { background:var(--teal-dark); }
+
+    /* PAGE HERO */
+    .page-hero { padding:140px 72px 80px; background:var(--purple); min-height:50vh; display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; position:relative; overflow:hidden; }
+    .page-hero::after { content:''; position:absolute; right:-60px; bottom:-100px; width:500px; height:500px; border-radius:50%; background:radial-gradient(circle, rgba(58,158,152,0.18) 0%, transparent 70%); }
+    .ph-left { position:relative; z-index:2; }
+    .eyebrow { display:flex; align-items:center; gap:10px; font-size:11px; letter-spacing:.22em; text-transform:uppercase; margin-bottom:22px; }
+    .eyebrow::before { content:''; display:block; width:30px; height:1px; }
+    .ph-left .eyebrow { color:var(--teal-light); }
+    .ph-left .eyebrow::before { background:var(--teal); }
+    .ph-left h1 { font-family:var(--serif); font-size:clamp(42px,5vw,64px); font-weight:300; line-height:1.1; color:var(--cream); margin-bottom:20px; }
+    .ph-left h1 em { font-style:italic; color:var(--teal-light); }
+    .ph-left p { font-size:16px; font-weight:300; color:rgba(240,237,230,.7); max-width:430px; line-height:1.85; }
+    .ph-right { position:relative; z-index:2; display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .ph-stat { background:rgba(255,255,255,0.07); border:1px solid rgba(240,237,230,0.12); border-radius:3px; padding:24px 20px; }
+    .ph-stat .n { font-family:var(--serif); font-size:38px; font-weight:300; color:var(--teal-light); line-height:1; display:block; }
+    .ph-stat .l { font-size:10px; letter-spacing:.13em; text-transform:uppercase; color:rgba(240,237,230,.45); margin-top:5px; display:block; }
+
+    /* INTRO ACADEMIA */
+    .academia-intro { padding:80px 72px; background:var(--cream); display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
+    .ai-left h2 { font-family:var(--serif); font-size:clamp(30px,3.2vw,44px); font-weight:300; line-height:1.25; color:var(--purple-dark); margin-bottom:20px; }
+    .ai-left h2 em { font-style:italic; color:var(--purple-light); }
+    .ai-left p { font-size:15.5px; color:var(--text-muted); line-height:1.88; }
+    .ai-right { display:flex; flex-direction:column; gap:14px; }
+    .ai-feat { background:var(--white); padding:18px 20px; border-radius:3px; border-left:3px solid var(--teal); display:flex; align-items:center; gap:14px; }
+    .ai-feat-icon { font-size:20px; flex-shrink:0; }
+    .ai-feat h3 { font-family:var(--serif); font-size:17px; font-weight:400; color:var(--purple-dark); margin-bottom:2px; }
+    .ai-feat p { font-size:13px; color:var(--text-muted); line-height:1.6; }
+
+    /* REIKI PATH */
+    .reiki-path { padding:96px 72px; background:var(--white); }
+    .reiki-path .eyebrow { color:var(--teal); }
+    .reiki-path .eyebrow::before { background:var(--teal); }
+    .reiki-path h2 { font-family:var(--serif); font-size:clamp(32px,3.6vw,50px); font-weight:300; line-height:1.2; color:var(--purple-dark); margin-bottom:12px; }
+    .reiki-path h2 em { font-style:italic; color:var(--purple-light); }
+    .reiki-path > p { font-size:15px; color:var(--text-muted); max-width:580px; margin-bottom:52px; line-height:1.8; }
+    .path-timeline { display:flex; gap:0; position:relative; }
+    .path-timeline::before { content:''; position:absolute; top:52px; left:52px; right:52px; height:2px; background:linear-gradient(to right, var(--teal), var(--purple-light), var(--purple)); }
+    .path-node { flex:1; padding:0 20px; position:relative; }
+    .path-num { width:104px; height:104px; border-radius:50%; background:var(--purple-dark); border:3px solid var(--white); box-shadow:0 0 0 2px var(--teal); color:var(--cream); font-family:var(--serif); font-size:18px; font-weight:300; display:flex; flex-direction:column; align-items:center; justify-content:center; margin:0 auto 24px; position:relative; z-index:2; text-align:center; line-height:1.1; }
+    .path-num span { font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--teal-light); margin-top:3px; }
+    .path-node h3 { font-family:var(--serif); font-size:21px; font-weight:400; color:var(--purple-dark); text-align:center; margin-bottom:8px; }
+    .path-node p { font-size:13px; color:var(--text-muted); text-align:center; line-height:1.72; margin-bottom:16px; }
+    .path-includes { list-style:none; display:flex; flex-direction:column; gap:6px; }
+    .path-includes li { font-size:12px; color:var(--text-muted); display:flex; align-items:center; gap:7px; }
+    .path-includes li::before { content:'✓'; color:var(--teal); font-size:11px; flex-shrink:0; }
+    .path-separator { display:flex; align-items:flex-start; padding-top:100px; color:var(--cream-dark); font-size:22px; }
+
+    /* CURSOS CARDS */
+    .courses-detail { padding:96px 72px; background:var(--cream); }
+    .courses-detail .eyebrow { color:var(--teal); }
+    .courses-detail .eyebrow::before { background:var(--teal); }
+    .courses-detail h2 { font-family:var(--serif); font-size:clamp(32px,3.6vw,50px); font-weight:300; line-height:1.2; color:var(--purple-dark); margin-bottom:52px; }
+    .courses-detail h2 em { font-style:italic; color:var(--purple-light); }
+
+    .course-full { background:var(--white); border-radius:4px; overflow:hidden; margin-bottom:32px; display:grid; grid-template-columns:auto 1fr; }
+    .course-full:last-child { margin-bottom:0; }
+    .course-accent { width:8px; }
+    .course-accent.reiki1 { background:var(--teal); }
+    .course-accent.reiki2 { background:var(--purple-light); }
+    .course-accent.ancestral { background:var(--purple-dark); }
+    .course-inner { padding:44px 40px; display:grid; grid-template-columns:1fr auto; gap:40px; align-items:start; }
+    .course-main-badge { font-size:10px; letter-spacing:.15em; text-transform:uppercase; padding:4px 10px; border-radius:2px; display:inline-block; margin-bottom:14px; }
+    .course-main-badge.reiki1 { background:rgba(58,158,152,0.1); color:var(--teal-dark); }
+    .course-main-badge.reiki2 { background:var(--purple-pale); color:var(--purple); }
+    .course-main-badge.ancestral { background:rgba(74,41,80,0.1); color:var(--purple-dark); }
+    .course-inner h3 { font-family:var(--serif); font-size:clamp(28px,3vw,40px); font-weight:300; color:var(--purple-dark); margin-bottom:14px; line-height:1.15; }
+    .course-inner h3 em { font-style:italic; color:var(--purple-light); }
+    .course-inner > div:first-child > p { font-size:15px; color:var(--text-muted); line-height:1.85; max-width:520px; margin-bottom:28px; }
+    .course-details-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-bottom:28px; }
+    .detail-item { display:flex; align-items:flex-start; gap:10px; }
+    .detail-icon { font-size:16px; flex-shrink:0; margin-top:1px; }
+    .detail-text { font-size:13.5px; color:var(--text-muted); line-height:1.5; }
+    .detail-text strong { font-weight:400; color:var(--text); display:block; font-size:12px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:2px; }
+    .course-includes-list { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+    .course-includes-list li { font-size:13px; color:var(--text-muted); display:flex; align-items:center; gap:7px; list-style:none; }
+    .course-includes-list li::before { content:'✓'; color:var(--teal); font-size:11px; flex-shrink:0; }
+    .course-pricing { background:var(--cream); padding:28px 26px; border-radius:3px; text-align:center; min-width:200px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+    .course-pricing .badge { font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--teal); margin-bottom:8px; display:block; }
+    .course-pricing .price { font-family:var(--serif); font-size:56px; font-weight:300; color:var(--purple-dark); line-height:1; display:flex; align-items:flex-start; gap:4px; }
+    .course-pricing .curr { font-size:20px; margin-top:8px; color:var(--text-muted); }
+    .course-pricing .cuotas { font-size:12px; color:var(--text-muted); margin-top:8px; margin-bottom:22px; }
+    .btn-p { font-size:12px; letter-spacing:.11em; text-transform:uppercase; font-weight:400; color:var(--purple-dark); background:var(--teal); padding:15px 28px; border-radius:2px; text-decoration:none; transition:all .25s; display:inline-block; text-align:center; width:100%; }
+    .btn-p:hover { background:var(--teal-dark); transform:translateY(-2px); }
+    .course-prereq { font-size:12px; color:var(--text-muted); margin-top:10px; text-align:center; }
+    .course-prereq strong { color:var(--purple); }
+
+    /* GARANTÍAS */
+    .garantias { padding:80px 72px; background:var(--purple-dark); display:grid; grid-template-columns:repeat(4,1fr); gap:2px; }
+    .garantia { background:rgba(255,255,255,0.04); padding:36px 28px; text-align:center; }
+    .garantia-icon { font-size:30px; margin-bottom:14px; display:block; }
+    .garantia h3 { font-family:var(--serif); font-size:20px; font-weight:400; color:var(--cream); margin-bottom:8px; }
+    .garantia p { font-size:13px; color:rgba(240,237,230,.5); line-height:1.75; }
+
+    /* PAGO INFO */
+    .pago { padding:80px 72px; background:var(--white); display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; }
+    .pago .eyebrow { color:var(--teal); }
+    .pago .eyebrow::before { background:var(--teal); }
+    .pago h2 { font-family:var(--serif); font-size:clamp(28px,3vw,42px); font-weight:300; line-height:1.2; color:var(--purple-dark); margin-bottom:22px; }
+    .pago h2 em { font-style:italic; color:var(--purple-light); }
+    .pago p { font-size:15px; color:var(--text-muted); line-height:1.85; }
+    .pago-methods { display:flex; flex-direction:column; gap:14px; }
+    .pago-method { background:var(--cream); padding:22px 20px; border-radius:3px; display:flex; align-items:center; gap:14px; }
+    .pm-icon { font-size:24px; flex-shrink:0; }
+    .pm-name { font-family:var(--serif); font-size:19px; font-weight:400; color:var(--purple-dark); display:block; }
+    .pm-desc { font-size:13px; color:var(--text-muted); }
+
+    /* FOOTER */
+    footer { background:#1e1324; padding:56px 72px; display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:56px; }
+    .f-brand-name { font-family:var(--serif); font-size:20px; font-weight:500; letter-spacing:.12em; color:var(--cream); display:block; margin-bottom:3px; }
+    .f-brand-sub { font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:var(--teal); display:block; }
+    footer p { font-size:13.5px; color:rgba(240,237,230,.35); line-height:1.8; margin-top:14px; }
+    .f-col h4 { font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--teal); margin-bottom:18px; }
+    .f-col ul { list-style:none; display:flex; flex-direction:column; gap:9px; }
+    .f-col ul a { font-size:13.5px; color:rgba(240,237,230,.38); text-decoration:none; transition:color .2s; }
+    .f-col ul a:hover { color:var(--cream); }
+    .f-bottom { background:#130d19; padding:18px 72px; display:flex; justify-content:space-between; align-items:center; }
+    .f-bottom p { font-size:12px; color:rgba(240,237,230,.22); margin:0; }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+    .ph-left { animation:fadeUp .7s ease both; }
+    .ph-right { animation:fadeUp .7s .15s ease both; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo-circle" style="background:none;padding:0;overflow:hidden"><img src="data:image/png;base64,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" style="width:40px;height:40px;object-fit:cover;border-radius:50%" alt="Senses"/></div>
+    <div class="nav-brand-text">
+      <span class="nav-brand-name">SENSES</span>
+      <span class="nav-brand-sub">Terapia Holística</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="about.html">Sobre Mí</a></li>
+    <li><a href="sesiones.html">Sesiones</a></li>
+    <li><a href="cursos.html" class="active">Cursos</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="#cursos" class="nav-cta">Inscribirme</a>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="ph-left">
+    <div class="eyebrow">Academia Online</div>
+    <h1>Formaciones que<br/><em>transforman desde adentro</em></h1>
+    <p>Cursos en vivo con certificado, materiales descargables y acceso ilimitado. Para personas que quieren sanar — y para quienes quieren aprender a acompañar a otros.</p>
+  </div>
+  <div class="ph-right">
+    <div class="ph-stat"><span class="n">En vivo</span><span class="l">Clases con Silvia</span></div>
+    <div class="ph-stat"><span class="n">3 hs</span><span class="l">Por nivel</span></div>
+    <div class="ph-stat"><span class="n">Certificado</span><span class="l">Incluido</span></div>
+    <div class="ph-stat"><span class="n">Acceso</span><span class="l">Ilimitado</span></div>
+  </div>
+</section>
+
+<!-- INTRO ACADEMIA -->
+<section class="academia-intro">
+  <div class="ai-left">
+    <h2>Una academia diseñada<br/>para <em>experiencias reales</em></h2>
+    <p>Los cursos de Senses no son solo información — son experiencias de transformación. Cada formación está diseñada para que el alumno viva en primera persona aquello que aprende, y pueda luego aplicarlo con confianza y profundidad.</p>
+  </div>
+  <div class="ai-right">
+    <div class="ai-feat">
+      <span class="ai-feat-icon">🎙️</span>
+      <div>
+        <h3>Clases en vivo con Silvia</h3>
+        <p>Cada curso se dicta de forma presencial con la posibilidad de hacer preguntas y practicar en tiempo real.</p>
+      </div>
+    </div>
+    <div class="ai-feat">
+      <span class="ai-feat-icon">📄</span>
+      <div>
+        <h3>Manual en PDF + certificado</h3>
+        <p>Material de apoyo para seguir aprendiendo y certificado oficial para todos los niveles.</p>
+      </div>
+    </div>
+    <div class="ai-feat">
+      <span class="ai-feat-icon">♾️</span>
+      <div>
+        <h3>Acceso ilimitado</h3>
+        <p>Sin fecha de vencimiento. El material queda disponible para repasar cuando lo necesites.</p>
+      </div>
+    </div>
+    <div class="ai-feat">
+      <span class="ai-feat-icon">💳</span>
+      <div>
+        <h3>Pago en cuotas</h3>
+        <p>Mercado Pago o transferencia bancaria. Sin recargos en cuotas seleccionadas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMINO REIKI -->
+<section class="reiki-path">
+  <div class="eyebrow">El Camino Reiki</div>
+  <h2>Cuatro niveles que te convierten en<br/><em>practicante y formador</em></h2>
+  <p>El sistema Reiki Usui tiene 4 niveles que se recorren con al menos 21 días de distancia entre cada uno. Podés empezar desde el Nivel 1 y avanzar a tu propio ritmo.</p>
+  <div class="path-timeline">
+    <div class="path-node">
+      <div class="path-num">I<span>Inicial</span></div>
+      <h3>Primer Nivel</h3>
+      <p>Aprendés a canalizar energía para vos mismo y para otros. Incorporás los principios Reiki como filosofía de vida.</p>
+      <ul class="path-includes">
+        <li>3 horas en vivo</li>
+        <li>Autotratamiento</li>
+        <li>Dar sesiones a otros</li>
+        <li>Manual + certificado</li>
+      </ul>
+    </div>
+    <div class="path-separator">→</div>
+    <div class="path-node">
+      <div class="path-num">II<span>Símbolos</span></div>
+      <h3>Segundo Nivel</h3>
+      <p>Incorporás los símbolos sagrados que te habilitan para dolencias específicas y para enviar Reiki a distancia.</p>
+      <ul class="path-includes">
+        <li>Requiere Nivel I + 21 días</li>
+        <li>Símbolos del Reiki</li>
+        <li>Reiki a distancia</li>
+        <li>Manual + certificado</li>
+      </ul>
+    </div>
+    <div class="path-separator">→</div>
+    <div class="path-node">
+      <div class="path-num">III<span>Maestro</span></div>
+      <h3>Tercer Nivel</h3>
+      <p>Profundización en el sistema Reiki. Trabajo con los símbolos maestros y desarrollo como practicante avanzado.</p>
+      <ul class="path-includes">
+        <li>Requiere Nivel II + 21 días</li>
+        <li>Símbolo maestro</li>
+        <li>Práctica avanzada</li>
+        <li>Manual + certificado</li>
+      </ul>
+    </div>
+    <div class="path-separator">→</div>
+    <div class="path-node">
+      <div class="path-num">IV<span>Maestría</span></div>
+      <h3>Maestría</h3>
+      <p>Habilitación completa para formar nuevos reikistas. El mayor nivel de compromiso con el sistema Reiki.</p>
+      <ul class="path-includes">
+        <li>Requiere Nivel III + 21 días</li>
+        <li>Habilitación docente</li>
+        <li>Formación de reikistas</li>
+        <li>Manual + certificado</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CURSOS DETALLE -->
+<section class="courses-detail" id="cursos">
+  <div class="eyebrow">Cursos disponibles</div>
+  <h2>Inscribite en<br/><em>tu próxima formación</em></h2>
+
+  <!-- REIKI 1 -->
+  <div class="course-full">
+    <div class="course-accent reiki1"></div>
+    <div class="course-inner">
+      <div>
+        <span class="course-main-badge reiki1">✦ Por dónde empezar · Más elegido</span>
+        <h3>Reiki Usui<br/><em>Primer Nivel</em></h3>
+        <p>El primer paso en el camino del Reiki. Aprendés a canalizar energía universal para vos mismo y para otras personas. Incorporás los 5 principios Reiki como filosofía de vida cotidiana, comprendés el campo energético humano y te llevás las herramientas para comenzar a dar sesiones desde el día siguiente.</p>
+        <div class="course-details-grid">
+          <div class="detail-item"><span class="detail-icon">📅</span><div class="detail-text"><strong>Formato</strong>1 jornada en vivo · 3 horas</div></div>
+          <div class="detail-item"><span class="detail-icon">📍</span><div class="detail-text"><strong>Modalidad</strong>Online (Zoom)</div></div>
+          <div class="detail-item"><span class="detail-icon">📚</span><div class="detail-text"><strong>Material</strong>Manual PDF + certificado</div></div>
+          <div class="detail-item"><span class="detail-icon">♾️</span><div class="detail-text"><strong>Acceso</strong>Ilimitado</div></div>
+        </div>
+        <ul class="course-includes-list">
+          <li>Teoría del sistema Reiki Usui</li>
+          <li>Historia y filosofía del Reiki</li>
+          <li>Los 5 principios Reiki</li>
+          <li>Campo energético humano</li>
+          <li>Técnica de autotratamiento</li>
+          <li>Cómo dar sesiones a otros</li>
+          <li>Práctica guiada en vivo</li>
+          <li>Manual descargable</li>
+          <li>Certificado de finalización</li>
+          <li>Sintonización energética</li>
+        </ul>
+      </div>
+      <div class="course-pricing">
+        <span class="badge">Precio</span>
+        <div class="price"><span class="curr">USD</span>45</div>
+        <div class="cuotas">Disponible en cuotas con MP</div>
+        <a href="#contacto" class="btn-p">Quiero inscribirme</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- REIKI 2 -->
+  <div class="course-full">
+    <div class="course-accent reiki2"></div>
+    <div class="course-inner">
+      <div>
+        <span class="course-main-badge reiki2">Nivel 2 · Requiere Nivel 1</span>
+        <h3>Reiki Usui<br/><em>Segundo Nivel</em></h3>
+        <p>Elevás tu práctica con los símbolos sagrados del Reiki que te habilitan para trabajar dolencias específicas y enviar Reiki a distancia y en el tiempo. Este nivel profundiza la comprensión energética y amplía significativamente las posibilidades de trabajo terapéutico.</p>
+        <div class="course-details-grid">
+          <div class="detail-item"><span class="detail-icon">📅</span><div class="detail-text"><strong>Formato</strong>1 jornada en vivo · 3 horas</div></div>
+          <div class="detail-item"><span class="detail-icon">⏱️</span><div class="detail-text"><strong>Prerequisito</strong>Nivel 1 + 21 días mínimo</div></div>
+          <div class="detail-item"><span class="detail-icon">📚</span><div class="detail-text"><strong>Material</strong>Manual PDF + certificado</div></div>
+          <div class="detail-item"><span class="detail-icon">♾️</span><div class="detail-text"><strong>Acceso</strong>Ilimitado</div></div>
+        </div>
+        <ul class="course-includes-list">
+          <li>Los símbolos sagrados del Reiki</li>
+          <li>Trabajo en dolencias específicas</li>
+          <li>Reiki a distancia</li>
+          <li>Reiki en el tiempo</li>
+          <li>Profundización energética</li>
+          <li>Práctica guiada en vivo</li>
+          <li>Manual descargable</li>
+          <li>Certificado de finalización</li>
+        </ul>
+      </div>
+      <div class="course-pricing">
+        <span class="badge">Precio</span>
+        <div class="price"><span class="curr">USD</span>55</div>
+        <div class="cuotas">Disponible en cuotas con MP</div>
+        <a href="#contacto" class="btn-p">Quiero inscribirme</a>
+        <p class="course-prereq">Requiere <strong>Nivel 1 + 21 días</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SANACIÓN ANCESTRAL -->
+  <div class="course-full">
+    <div class="course-accent ancestral"></div>
+    <div class="course-inner">
+      <div>
+        <span class="course-main-badge ancestral">Sanación · Transformación</span>
+        <h3>Curso de<br/><em>Sanación Ancestral</em></h3>
+        <p>Un curso vivencial donde experimentás en primera persona la sanación de tu árbol genealógico a través de ejercicios de trance y meditaciones guiadas. Aprendés a identificar mandatos, creencias limitantes y conductas repetitivas que se heredan de generación en generación — y a liberarlos.</p>
+        <div class="course-details-grid">
+          <div class="detail-item"><span class="detail-icon">📅</span><div class="detail-text"><strong>Formato</strong>Clase en vivo</div></div>
+          <div class="detail-item"><span class="detail-icon">📍</span><div class="detail-text"><strong>Modalidad</strong>Online (Zoom)</div></div>
+          <div class="detail-item"><span class="detail-icon">📚</span><div class="detail-text"><strong>Material</strong>Manual PDF + certificado</div></div>
+          <div class="detail-item"><span class="detail-icon">⚡</span><div class="detail-text"><strong>Prerequisito</strong>Ninguno</div></div>
+        </div>
+        <ul class="course-includes-list">
+          <li>Teoría del árbol genealógico</li>
+          <li>Mandatos y programas familiares</li>
+          <li>Ejercicios de trance guiados</li>
+          <li>Meditaciones de sanación</li>
+          <li>Liberación de creencias limitantes</li>
+          <li>Metodología para trabajar en otros</li>
+          <li>Material de estudio completo</li>
+          <li>Certificado de finalización</li>
+        </ul>
+      </div>
+      <div class="course-pricing">
+        <span class="badge">Precio</span>
+        <div class="price"><span class="curr">USD</span>50</div>
+        <div class="cuotas">Disponible en cuotas con MP</div>
+        <a href="#contacto" class="btn-p">Quiero inscribirme</a>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- GARANTÍAS -->
+<section class="garantias">
+  <div class="garantia">
+    <span class="garantia-icon">🎓</span>
+    <h3>Certificado oficial</h3>
+    <p>Todos los cursos incluyen certificado firmado por Silvia Muscara como docente formadora.</p>
+  </div>
+  <div class="garantia">
+    <span class="garantia-icon">♾️</span>
+    <h3>Acceso ilimitado</h3>
+    <p>El material queda disponible para siempre — repassá cuando lo necesites, sin fecha de vencimiento.</p>
+  </div>
+  <div class="garantia">
+    <span class="garantia-icon">🎙️</span>
+    <h3>Clase en vivo</h3>
+    <p>Silvia acompaña cada cursada en vivo, con espacio para preguntas y práctica guiada en tiempo real.</p>
+  </div>
+  <div class="garantia">
+    <span class="garantia-icon">💳</span>
+    <h3>Pago flexible</h3>
+    <p>Mercado Pago con cuotas o transferencia bancaria. Sin complicaciones desde Argentina o el exterior.</p>
+  </div>
+</section>
+
+<!-- PAGO -->
+<section class="pago" id="contacto">
+  <div>
+    <div class="eyebrow">Medios de pago</div>
+    <h2>Pagás como<br/>te sea más <em>cómodo</em></h2>
+    <p>Aceptamos los principales medios de pago disponibles en Argentina. Si tenés alguna consulta sobre el proceso de pago o querés confirmar disponibilidad, escribinos por WhatsApp antes de proceder.</p>
+  </div>
+  <div class="pago-methods">
+    <div class="pago-method">
+      <span class="pm-icon">💚</span>
+      <div>
+        <span class="pm-name">Mercado Pago</span>
+        <div class="pm-desc">Pago único o en cuotas. Con tarjeta de crédito o débito.</div>
+      </div>
+    </div>
+    <div class="pago-method">
+      <span class="pm-icon">🏦</span>
+      <div>
+        <span class="pm-name">Transferencia Bancaria</span>
+        <div class="pm-desc">Al precio de lista. Confirmamos acceso al recibir el comprobante.</div>
+      </div>
+    </div>
+    <div class="pago-method">
+      <span class="pm-icon">💬</span>
+      <div>
+        <span class="pm-name">Consultas por WhatsApp</span>
+        <div class="pm-desc">Te ayudamos a coordinar el pago y confirmar tu inscripción.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <span class="f-brand-name">SENSES</span>
+    <span class="f-brand-sub">Terapia Holística</span>
+    <p>Un espacio de atención integral donde cuerpo, mente y energía son tratados como una unidad.</p>
+  </div>
+  <div class="f-col">
+    <h4>Navegación</h4>
+    <ul>
+      <li><a href="about.html">Sobre Mí</a></li>
+      <li><a href="sesiones.html">Sesiones</a></li>
+      <li><a href="cursos.html">Cursos</a></li>
+    </ul>
+  </div>
+  <div class="f-col">
+    <h4>Contacto</h4>
+    <ul>
+      <li><a href="mailto:silviarmuscara@gmail.com">silviarmuscara@gmail.com</a></li>
+      <li><a href="#">WhatsApp</a></li>
+      <li><a href="#">@senses_terapiaholística</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="f-bottom">
+  <p>© 2025 Senses Terapia Holística · Silvia Muscara</p>
+  <p>Trelew, Argentina</p>
+</div>
+
+</body>
+</html>

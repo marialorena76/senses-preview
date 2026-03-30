@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sesiones | Senses Terapia Holística</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    :root {
+      --purple:#6B3C6E; --purple-dark:#4A2950; --purple-light:#8E5A91; --purple-pale:#f5eef6;
+      --teal:#3A9E98; --teal-dark:#2A7570; --teal-light:#5BBDB7;
+      --cream:#F0EDE6; --cream-dark:#E3DDD3; --white:#FDFAF8;
+      --text:#2A1A2E; --text-muted:#7A6A7D;
+      --serif:'Cormorant Garamond',Georgia,serif; --sans:'Jost',sans-serif;
+    }
+    html { scroll-behavior:smooth; }
+    body { font-family:var(--sans); background:var(--white); color:var(--text); font-weight:300; line-height:1.7; }
+
+    /* NAV */
+    nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:16px 56px; background:rgba(253,250,248,0.96); backdrop-filter:blur(10px); border-bottom:1px solid rgba(107,60,110,0.1); }
+    .nav-brand { display:flex; align-items:center; gap:11px; text-decoration:none; }
+    .nav-logo-circle { width:40px; height:40px; border-radius:50%; background:var(--purple); display:flex; align-items:center; justify-content:center; font-size:17px; }
+    .nav-brand-text { display:flex; flex-direction:column; line-height:1.1; }
+    .nav-brand-name { font-family:var(--serif); font-size:19px; font-weight:500; letter-spacing:.12em; color:var(--purple); }
+    .nav-brand-sub { font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:var(--teal); }
+    .nav-links { display:flex; gap:30px; list-style:none; }
+    .nav-links a { font-size:12px; letter-spacing:.13em; text-transform:uppercase; font-weight:400; color:var(--text-muted); text-decoration:none; transition:color .2s; }
+    .nav-links a:hover, .nav-links a.active { color:var(--purple); }
+    .nav-cta { font-size:12px; letter-spacing:.1em; text-transform:uppercase; font-weight:400; color:var(--white); background:var(--teal); padding:10px 22px; border-radius:2px; text-decoration:none; transition:background .2s; }
+    .nav-cta:hover { background:var(--teal-dark); }
+
+    /* PAGE HERO */
+    .page-hero { padding:140px 72px 80px; background:var(--teal-dark); text-align:center; min-height:50vh; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+    .page-hero::before { content:''; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:600px; height:600px; border-radius:50%; border:1px solid rgba(240,237,230,0.08); }
+    .page-hero::after { content:''; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:350px; height:350px; border-radius:50%; border:1px solid rgba(240,237,230,0.05); }
+    .page-hero > * { position:relative; z-index:2; }
+    .eyebrow { display:flex; align-items:center; gap:10px; font-size:11px; letter-spacing:.22em; text-transform:uppercase; margin-bottom:22px; }
+    .eyebrow::before { content:''; display:block; width:30px; height:1px; }
+    .eyebrow-center { justify-content:center; }
+    .eyebrow-center::after { content:''; display:block; width:30px; height:1px; }
+    .page-hero .eyebrow { color:rgba(240,237,230,.65); }
+    .page-hero .eyebrow::before, .page-hero .eyebrow::after { background:rgba(240,237,230,.35); }
+    .page-hero h1 { font-family:var(--serif); font-size:clamp(44px,5.5vw,68px); font-weight:300; line-height:1.1; color:var(--cream); margin-bottom:20px; }
+    .page-hero h1 em { font-style:italic; color:rgba(240,237,230,.7); }
+    .page-hero p { font-size:17px; font-weight:300; color:rgba(240,237,230,.65); max-width:520px; line-height:1.85; }
+
+    /* INTRO */
+    .intro { padding:80px 72px; background:var(--cream); display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
+    .intro-left h2 { font-family:var(--serif); font-size:clamp(30px,3.2vw,44px); font-weight:300; line-height:1.25; color:var(--purple-dark); margin-bottom:22px; }
+    .intro-left h2 em { font-style:italic; color:var(--purple-light); }
+    .intro-left p { font-size:15.5px; color:var(--text-muted); line-height:1.88; }
+    .intro-right { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .intro-stat { background:var(--white); padding:22px 20px; border-radius:3px; border-bottom:3px solid var(--teal); }
+    .intro-stat .n { font-family:var(--serif); font-size:36px; font-weight:300; color:var(--purple); line-height:1; display:block; }
+    .intro-stat .l { font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--text-muted); margin-top:4px; display:block; }
+
+    /* SESIONES GRID */
+    .sessions { padding:96px 72px; background:var(--white); }
+    .sessions .eyebrow { color:var(--teal); }
+    .sessions .eyebrow::before { background:var(--teal); }
+    .sessions h2 { font-family:var(--serif); font-size:clamp(32px,3.6vw,50px); font-weight:300; line-height:1.2; color:var(--purple-dark); margin-bottom:52px; }
+    .sessions h2 em { font-style:italic; color:var(--purple-light); }
+    .sessions-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+    .session-card { background:var(--cream); border-radius:4px; overflow:hidden; display:grid; grid-template-columns:auto 1fr; transition:transform .3s; }
+    .session-card:hover { transform:translateY(-3px); }
+    .session-color-bar { width:6px; background:var(--teal); flex-shrink:0; }
+    .session-card.reiki .session-color-bar { background:var(--purple); }
+    .session-card.yoga .session-color-bar { background:#7BAF7A; }
+    .session-card.meditacion .session-color-bar { background:#5BBDB7; }
+    .session-card.hipnosis .session-color-bar { background:#9B6E9E; }
+    .session-body { padding:30px 26px; }
+    .session-tag { font-size:10px; letter-spacing:.15em; text-transform:uppercase; color:var(--teal); display:inline-block; margin-bottom:10px; }
+    .session-card.reiki .session-tag { color:var(--purple); }
+    .session-card.yoga .session-tag { color:#5A8A59; }
+    .session-card.meditacion .session-tag { color:var(--teal-dark); }
+    .session-card.hipnosis .session-tag { color:var(--purple-light); }
+    .session-body h3 { font-family:var(--serif); font-size:24px; font-weight:400; color:var(--purple-dark); margin-bottom:10px; line-height:1.2; }
+    .session-body p { font-size:14px; color:var(--text-muted); line-height:1.8; margin-bottom:20px; }
+    .session-meta { display:flex; gap:16px; flex-wrap:wrap; }
+    .meta-item { font-size:12px; color:var(--text-muted); display:flex; align-items:center; gap:5px; letter-spacing:.04em; }
+    .meta-item::before { font-size:14px; }
+    .meta-item.duration::before { content:'⏱'; }
+    .meta-item.modality::before { content:'📍'; }
+    .meta-item.for::before { content:'👤'; }
+
+    /* CLASES */
+    .clases { padding:96px 72px; background:var(--cream); }
+    .clases .eyebrow { color:var(--teal); }
+    .clases .eyebrow::before { background:var(--teal); }
+    .clases h2 { font-family:var(--serif); font-size:clamp(32px,3.6vw,50px); font-weight:300; line-height:1.2; color:var(--purple-dark); margin-bottom:52px; }
+    .clases h2 em { font-style:italic; color:var(--purple-light); }
+    .clases-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .clase-card { background:var(--white); padding:34px 26px; border-radius:4px; border-top:3px solid var(--teal); }
+    .clase-card.yoga-am .border-top { border-color:#7BAF7A; }
+    .clase-icon { font-size:32px; margin-bottom:16px; display:block; }
+    .clase-card h3 { font-family:var(--serif); font-size:22px; font-weight:400; color:var(--purple); margin-bottom:10px; }
+    .clase-card p { font-size:14px; color:var(--text-muted); line-height:1.78; margin-bottom:20px; }
+    .clase-tags { display:flex; flex-wrap:wrap; gap:8px; }
+    .tag { font-size:11px; letter-spacing:.1em; text-transform:uppercase; background:var(--purple-pale); color:var(--purple); padding:4px 10px; border-radius:2px; }
+
+    /* TALLERES */
+    .talleres { padding:96px 72px; background:var(--purple-dark); }
+    .talleres .eyebrow { color:var(--teal-light); }
+    .talleres .eyebrow::before { background:var(--teal); }
+    .talleres h2 { font-family:var(--serif); font-size:clamp(32px,3.6vw,50px); font-weight:300; line-height:1.2; color:var(--cream); margin-bottom:52px; }
+    .talleres h2 em { font-style:italic; color:var(--teal-light); }
+    .talleres-list { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .taller-item { background:rgba(255,255,255,0.05); border:1px solid rgba(240,237,230,0.1); border-radius:3px; padding:24px 22px; display:flex; align-items:flex-start; gap:16px; transition:border-color .2s; }
+    .taller-item:hover { border-color:rgba(58,158,152,0.35); }
+    .taller-icon { width:40px; height:40px; border-radius:50%; background:rgba(58,158,152,0.15); display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; }
+    .taller-item h3 { font-family:var(--serif); font-size:18px; font-weight:400; color:var(--cream); margin-bottom:4px; }
+    .taller-item p { font-size:13px; color:rgba(240,237,230,.5); line-height:1.72; }
+
+    /* CÓMO RESERVAR */
+    .reserva { padding:96px 72px; background:var(--white); display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:center; }
+    .reserva .eyebrow { color:var(--teal); }
+    .reserva .eyebrow::before { background:var(--teal); }
+    .reserva h2 { font-family:var(--serif); font-size:clamp(30px,3.4vw,46px); font-weight:300; line-height:1.2; color:var(--purple-dark); margin-bottom:24px; }
+    .reserva h2 em { font-style:italic; color:var(--purple-light); }
+    .reserva p { font-size:15.5px; color:var(--text-muted); line-height:1.85; }
+    .reserva-steps { display:flex; flex-direction:column; gap:0; }
+    .r-step { display:flex; gap:20px; padding:24px 0; border-bottom:1px solid var(--cream-dark); align-items:flex-start; }
+    .r-step:last-child { border-bottom:none; }
+    .r-n { width:44px; height:44px; border-radius:50%; background:var(--purple-dark); color:var(--cream); font-family:var(--serif); font-size:18px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .r-step h3 { font-family:var(--serif); font-size:20px; font-weight:400; color:var(--purple); margin-bottom:4px; }
+    .r-step p { font-size:14px; color:var(--text-muted); line-height:1.75; }
+
+    /* CTA */
+    .ses-cta { background:var(--purple); padding:80px 72px; text-align:center; position:relative; overflow:hidden; }
+    .ses-cta::before { content:''; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:560px; height:560px; border-radius:50%; border:1px solid rgba(240,237,230,0.07); }
+    .ses-cta > * { position:relative; z-index:2; }
+    .ses-cta .eyebrow { color:var(--teal-light); justify-content:center; }
+    .ses-cta .eyebrow::before, .ses-cta .eyebrow::after { background:var(--teal); width:36px; }
+    .ses-cta h2 { font-family:var(--serif); font-size:clamp(34px,4.5vw,56px); font-weight:300; line-height:1.15; color:var(--cream); max-width:580px; margin:0 auto 20px; }
+    .ses-cta h2 em { font-style:italic; color:var(--teal-light); }
+    .ses-cta p { font-size:16px; color:rgba(240,237,230,.6); max-width:440px; margin:0 auto 40px; line-height:1.8; }
+    .ses-cta-btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+    .btn-p { font-size:12px; letter-spacing:.11em; text-transform:uppercase; font-weight:400; color:var(--purple-dark); background:var(--teal); padding:15px 32px; border-radius:2px; text-decoration:none; transition:all .25s; display:inline-block; }
+    .btn-p:hover { background:var(--teal-light); transform:translateY(-2px); }
+    .btn-g { font-size:12px; letter-spacing:.11em; text-transform:uppercase; font-weight:400; color:var(--cream); border:1px solid rgba(240,237,230,.32); padding:15px 32px; border-radius:2px; text-decoration:none; transition:all .25s; display:inline-block; }
+    .btn-g:hover { border-color:var(--cream); background:rgba(240,237,230,.06); }
+
+    /* FOOTER */
+    footer { background:#1e1324; padding:56px 72px; display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:56px; }
+    .f-brand-name { font-family:var(--serif); font-size:20px; font-weight:500; letter-spacing:.12em; color:var(--cream); display:block; margin-bottom:3px; }
+    .f-brand-sub { font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:var(--teal); display:block; }
+    footer p { font-size:13.5px; color:rgba(240,237,230,.35); line-height:1.8; margin-top:14px; }
+    .f-col h4 { font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--teal); margin-bottom:18px; }
+    .f-col ul { list-style:none; display:flex; flex-direction:column; gap:9px; }
+    .f-col ul a { font-size:13.5px; color:rgba(240,237,230,.38); text-decoration:none; transition:color .2s; }
+    .f-col ul a:hover { color:var(--cream); }
+    .f-bottom { background:#130d19; padding:18px 72px; display:flex; justify-content:space-between; align-items:center; }
+    .f-bottom p { font-size:12px; color:rgba(240,237,230,.22); margin:0; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo-circle" style="background:none;padding:0;overflow:hidden"><img src="data:image/png;base64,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" style="width:40px;height:40px;object-fit:cover;border-radius:50%" alt="Senses"/></div>
+    <div class="nav-brand-text">
+      <span class="nav-brand-name">SENSES</span>
+      <span class="nav-brand-sub">Terapia Holística</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="about.html">Sobre Mí</a></li>
+    <li><a href="sesiones.html" class="active">Sesiones</a></li>
+    <li><a href="cursos.html">Cursos</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="cursos.html" class="nav-cta">Ver Cursos</a>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="eyebrow eyebrow-center">Sesiones Individuales · Clases · Talleres</div>
+  <h1>Terapias que trabajan<br/><em>donde los síntomas empiezan</em></h1>
+  <p>Cada modalidad tiene su particularidad, pero todas apuntan al mismo lugar: tu equilibrio integral como ser humano.</p>
+</section>
+
+<!-- INTRO -->
+<section class="intro">
+  <div class="intro-left">
+    <h2>Más que un tratamiento,<br/><em>un acompañamiento profundo</em></h2>
+    <p>Las sesiones en Senses no son protocolos fijos. Son espacios adaptados a lo que cada persona necesita en ese momento — con respeto, con presencia y con herramientas que van a la raíz de lo que se manifiesta en el cuerpo.</p>
+  </div>
+  <div class="intro-right">
+    <div class="intro-stat"><span class="n">+15</span><span class="l">Años de práctica</span></div>
+    <div class="intro-stat"><span class="n">5</span><span class="l">Modalidades</span></div>
+    <div class="intro-stat"><span class="n">Individual</span><span class="l">Atención personalizada</span></div>
+    <div class="intro-stat"><span class="n">Online</span><span class="l">También disponible</span></div>
+  </div>
+</section>
+
+<!-- SESIONES INDIVIDUALES -->
+<section class="sessions">
+  <div class="eyebrow">Sesiones Individuales</div>
+  <h2>Terapias holísticas<br/><em>personalizadas</em></h2>
+  <div class="sessions-grid">
+
+    <div class="session-card reiki">
+      <div class="session-color-bar"></div>
+      <div class="session-body">
+        <span class="session-tag">Energética</span>
+        <h3>Sesión de Reiki</h3>
+        <p>Trabajo con la energía vital a través de la imposición de manos. Libera bloqueos energéticos, reduce la ansiedad y el estrés, y favorece procesos de sanación física, emocional y espiritual.</p>
+        <div class="session-meta">
+          <span class="meta-item duration">60–90 min</span>
+          <span class="meta-item modality">Presencial / Online</span>
+          <span class="meta-item for">Cualquier persona</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="session-card">
+      <div class="session-color-bar"></div>
+      <div class="session-body">
+        <span class="session-tag">Emocional</span>
+        <h3>Biodescodificación</h3>
+        <p>Exploramos el conflicto biológico y emocional detrás de los síntomas físicos. Un proceso de comprensión profunda que permite resignificar la experiencia y aliviar la manifestación corporal.</p>
+        <div class="session-meta">
+          <span class="meta-item duration">75–90 min</span>
+          <span class="meta-item modality">Presencial / Online</span>
+          <span class="meta-item for">Adultos</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="session-card hipnosis">
+      <div class="session-color-bar"></div>
+      <div class="session-body">
+        <span class="session-tag">Inconsciente</span>
+        <h3>Hipnosis Terapéutica</h3>
+        <p>Accedemos al inconsciente para identificar y transformar patrones, creencias limitantes y memorias que condicionan el presente. Un proceso seguro y profundamente liberador.</p>
+        <div class="session-meta">
+          <span class="meta-item duration">90 min</span>
+          <span class="meta-item modality">Presencial / Online</span>
+          <span class="meta-item for">Adultos</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="session-card hipnosis">
+      <div class="session-color-bar"></div>
+      <div class="session-body">
+        <span class="session-tag">Memoria profunda</span>
+        <h3>Regresiones</h3>
+        <p>A través de un estado de trance guiado, exploramos memorias de vidas pasadas o experiencias tempranas que pueden estar influyendo en el presente. Proceso de integración y sanación.</p>
+        <div class="session-meta">
+          <span class="meta-item duration">90–120 min</span>
+          <span class="meta-item modality">Presencial / Online</span>
+          <span class="meta-item for">Adultos con apertura</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="session-card">
+      <div class="session-color-bar" style="background:#B87080"></div>
+      <div class="session-body">
+        <span class="session-tag" style="color:#8A4A5A">Corporal</span>
+        <h3>Reflexología Podal</h3>
+        <p>El pie como mapa del cuerpo. A través del masaje reflexológico identificamos desequilibrios en órganos y sistemas, actuando como agentes de prevención y de sanación profunda.</p>
+        <div class="session-meta">
+          <span class="meta-item duration">60 min</span>
+          <span class="meta-item modality">Presencial</span>
+          <span class="meta-item for">Cualquier persona</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="session-card meditacion">
+      <div class="session-color-bar"></div>
+      <div class="session-body">
+        <span class="session-tag">Grupal</span>
+        <h3>Clases de Meditación</h3>
+        <p>Espacio grupal de práctica meditativa con diferentes técnicas: meditaciones guiadas, respiración consciente y trabajo con el campo energético. Para todos los niveles.</p>
+        <div class="session-meta">
+          <span class="meta-item duration">60 min</span>
+          <span class="meta-item modality">Presencial / Online</span>
+          <span class="meta-item for">Grupal · Todos los niveles</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CLASES -->
+<section class="clases">
+  <div class="eyebrow">Clases Regulares</div>
+  <h2>Yoga y Meditación<br/><em>para todos los cuerpos</em></h2>
+  <div class="clases-grid">
+    <div class="clase-card">
+      <span class="clase-icon">🧘</span>
+      <h3>Yoga Terapéutico</h3>
+      <p>Clases orientadas a la salud, con adaptaciones para distintas condiciones físicas. No se trata de la postura perfecta sino de la conciencia del cuerpo y el trabajo interno que generan las asanas.</p>
+      <div class="clase-tags">
+        <span class="tag">Grupal</span>
+        <span class="tag">Todos los niveles</span>
+        <span class="tag">Presencial</span>
+      </div>
+    </div>
+    <div class="clase-card">
+      <span class="clase-icon">🌸</span>
+      <h3>Yoga para Adultos Mayores</h3>
+      <p>Práctica adaptada específicamente para adultos mayores. Trabajo suave, consciente, con especial atención a la movilidad articular, el equilibrio y la conexión cuerpo-mente.</p>
+      <div class="clase-tags">
+        <span class="tag">Grupal</span>
+        <span class="tag">Adaptado</span>
+        <span class="tag">Presencial</span>
+      </div>
+    </div>
+    <div class="clase-card">
+      <span class="clase-icon">🌊</span>
+      <h3>Meditación Guiada</h3>
+      <p>Clases de meditación con distintas técnicas según el grupo y el momento: meditaciones de visualización, respiración, trabajo con chakras y presencia consciente.</p>
+      <div class="clase-tags">
+        <span class="tag">Grupal</span>
+        <span class="tag">Online disponible</span>
+        <span class="tag">Todos los niveles</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TALLERES -->
+<section class="talleres">
+  <div class="eyebrow">Talleres Temáticos</div>
+  <h2>Experiencias intensivas<br/>para <em>momentos específicos</em></h2>
+  <div class="talleres-list">
+    <div class="taller-item">
+      <div class="taller-icon">🫀</div>
+      <div>
+        <h3>¿Qué emoción está detrás de tus síntomas?</h3>
+        <p>Exploramos el vínculo entre emociones, creencias y enfermedades físicas. Herramientas prácticas para leer el mensaje del cuerpo.</p>
+      </div>
+    </div>
+    <div class="taller-item">
+      <div class="taller-icon">🔄</div>
+      <div>
+        <h3>Deja de repetir los mismos patrones en tu vida</h3>
+        <p>Identificamos las memorias y programas inconscientes que generan la repetición y abrimos el camino hacia nuevas respuestas.</p>
+      </div>
+    </div>
+    <div class="taller-item">
+      <div class="taller-icon">🌬️</div>
+      <div>
+        <h3>Cómo bajar el estrés cuando tu cuerpo no se relaja</h3>
+        <p>Técnicas concretas para el sistema nervioso, la regulación emocional y el trabajo con el cuerpo físico cuando el estrés se vuelve crónico.</p>
+      </div>
+    </div>
+    <div class="taller-item">
+      <div class="taller-icon">✨</div>
+      <div>
+        <h3>Cómo percibir tu energía por primera vez</h3>
+        <p>Para personas que se inician en el mundo energético. Un espacio vivencial para contactar la propia energía de forma concreta y real.</p>
+      </div>
+    </div>
+    <div class="taller-item">
+      <div class="taller-icon">🧠</div>
+      <div>
+        <h3>El lenguaje del inconsciente</h3>
+        <p>Por qué tu mente crea lo que vivís. Un recorrido por los mecanismos del inconsciente y cómo re-programarlos de forma consciente.</p>
+      </div>
+    </div>
+    <div class="taller-item">
+      <div class="taller-icon">🌳</div>
+      <div>
+        <h3>Cómo tu historia familiar influye en tu vida</h3>
+        <p>Una introducción al árbol genealógico y los mandatos familiares — cómo nos condicionan y cómo podemos liberarnos de ellos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO RESERVAR -->
+<section class="reserva">
+  <div>
+    <div class="eyebrow">¿Cómo reservar?</div>
+    <h2>Reservar tu sesión es<br/><em>muy sencillo</em></h2>
+    <p>Te respondemos a la brevedad para coordinar día, horario y modalidad (presencial u online) según tu disponibilidad.</p>
+  </div>
+  <div class="reserva-steps">
+    <div class="r-step">
+      <div class="r-n">1</div>
+      <div>
+        <h3>Elegís la terapia</h3>
+        <p>Revisás las opciones y decidís qué tipo de sesión resonó más con lo que estás buscando.</p>
+      </div>
+    </div>
+    <div class="r-step">
+      <div class="r-n">2</div>
+      <div>
+        <h3>Nos escribís</h3>
+        <p>Por WhatsApp o email nos contás brevemente qué estás buscando y coordinamos un horario.</p>
+      </div>
+    </div>
+    <div class="r-step">
+      <div class="r-n">3</div>
+      <div>
+        <h3>Confirmamos y listo</h3>
+        <p>Confirmamos tu turno con los datos para conectarte (si es online) o la dirección (si es presencial).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="ses-cta">
+  <div class="eyebrow eyebrow-center">Reservá tu espacio</div>
+  <h2>Tu proceso <em>empieza<br/>con una primera sesión</em></h2>
+  <p>No es necesario saber bien qué necesitás. La primera sesión sirve para eso: para escuchar y orientar juntas el camino.</p>
+  <div class="ses-cta-btns">
+    <a href="https://wa.me/" class="btn-p">Reservar por WhatsApp</a>
+    <a href="cursos.html" class="btn-g">Ver los cursos de formación</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contacto">
+  <div>
+    <span class="f-brand-name">SENSES</span>
+    <span class="f-brand-sub">Terapia Holística</span>
+    <p>Un espacio de atención integral donde cuerpo, mente y energía son tratados como una unidad.</p>
+  </div>
+  <div class="f-col">
+    <h4>Navegación</h4>
+    <ul>
+      <li><a href="about.html">Sobre Mí</a></li>
+      <li><a href="sesiones.html">Sesiones</a></li>
+      <li><a href="cursos.html">Cursos</a></li>
+    </ul>
+  </div>
+  <div class="f-col">
+    <h4>Contacto</h4>
+    <ul>
+      <li><a href="mailto:silviarmuscara@gmail.com">silviarmuscara@gmail.com</a></li>
+      <li><a href="#">WhatsApp</a></li>
+      <li><a href="#">@senses_terapiaholística</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="f-bottom">
+  <p>© 2025 Senses Terapia Holística · Silvia Muscara</p>
+  <p>Trelew, Argentina</p>
+</div>
+
+</body>
+</html>
